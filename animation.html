@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Melão Que Mudou Minha Vida</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a0a00;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+  }
+
+  .scene {
+    position: relative;
+    width: 400px;
+    height: 560px;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+  }
+
+  /* ── BACKGROUND ── */
+  .bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, #c8d8c0 0%, #a0b898 40%, #7a9870 100%);
+    animation: bgReveal 1s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes bgReveal {
+    0%   { opacity: 0; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* ── DOOR ── */
+  .door {
+    position: absolute;
+    left: 50%; transform: translateX(-50%);
+    bottom: 80px;
+    width: 110px;
+    height: 200px;
+    background: linear-gradient(180deg, #7ab0c8 0%, #5a9ab8 100%);
+    border-radius: 4px 4px 0 0;
+    border: 4px solid #d4c8b0;
+    animation: bgReveal 1.2s ease-out forwards;
+    opacity: 0;
+  }
+  .door::before {
+    content: '';
+    position: absolute;
+    width: 20px; height: 20px;
+    background: #d4b860;
+    border-radius: 50%;
+    right: 12px; top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 6px rgba(212,184,96,0.8);
+  }
+  .door-panel {
+    position: absolute;
+    inset: 12px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 2px;
+  }
+
+  /* ── COLUMNS ── */
+  .col {
+    position: absolute;
+    bottom: 0;
+    width: 28px;
+    background: linear-gradient(90deg, #e8e0d0, #f5f0e8, #e8e0d0);
+    border-radius: 4px 4px 0 0;
+    animation: bgReveal 1.2s ease-out forwards;
+    opacity: 0;
+  }
+  .col-left  { left: 60px;  height: 420px; }
+  .col-right { right: 60px; height: 420px; }
+
+  /* ── FLOOR ── */
+  .floor {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 90px;
+    background: linear-gradient(180deg, #c8b898 0%, #b0a080 100%);
+    animation: bgReveal 1.2s ease-out forwards;
+    opacity: 0;
+  }
+
+  /* ── ROSES ── */
+  .roses {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 200px;
+    animation: rosesIn 1.5s 0.6s ease-out forwards;
+    opacity: 0;
+  }
+  @keyframes rosesIn {
+    0%   { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .rose {
+    position: absolute;
+    width: 18px; height: 18px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+  }
+
+  /* ── MELON BASE SHAPE ── */
+  .melon {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 35% 30%,
+      #ffe060 0%, #f5c800 40%, #d4a000 80%, #b08000 100%);
+    box-shadow:
+      inset -10px -10px 20px rgba(0,0,0,0.2),
+      inset 6px 6px 12px rgba(255,255,220,0.4),
+      0 10px 30px rgba(0,0,0,0.4);
+  }
+  .melon::after {
+    content: '';
+    position: absolute;
+    top: 8%; left: 12%;
+    width: 30%; height: 20%;
+    background: radial-gradient(ellipse, rgba(255,255,200,0.6), transparent);
+    border-radius: 50%;
+  }
+
+  /* ── MELON LEFT (brown hair) ── */
+  .melon-left {
+    width: 120px; height: 130px;
+    bottom: 110px; left: -140px;
+    animation: slideInLeft 0.8s 1.2s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+  @keyframes slideInLeft {
+    0%   { left: -140px; opacity: 0; }
+    60%  { left: 38px; }
+    80%  { left: 28px; }
+    100% { left: 34px; opacity: 1; }
+  }
+
+  /* ── MELON RIGHT (gray hair) ── */
+  .melon-right {
+    width: 115px; height: 125px;
+    bottom: 115px; right: -140px;
+    animation: slideInRight 0.8s 2.2s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    opacity: 0;
+  }
+  @keyframes slideInRight {
+    0%   { right: -140px; opacity: 0; }
+    60%  { right: 38px; }
+    80%  { right: 28px; }
+    100% { right: 34px; opacity: 1; }
+  }
+
+  /* ── MELON FRONT (necklace) ── */
+  .melon-front {
+    width: 110px; height: 118px;
+    bottom: -140px;
+    left: 50%; transform: translateX(-50%);
+    animation: bounceUp 0.9s 3.2s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    opacity: 0;
+    z-index: 10;
+  }
+  @keyframes bounceUp {
+    0%   { bottom: -140px; opacity: 0; }
+    60%  { bottom: 68px; }
+    80%  { bottom: 55px; }
+    100% { bottom: 62px; opacity: 1; }
+  }
+
+  /* ── HAIR ── */
+  .hair {
+    position: absolute;
+    top: -28px; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .hair-brown {
+    width: 110px; height: 55px;
+    background: radial-gradient(ellipse at 50% 100%,
+      #6b3a1f 0%, #8b4a2a 40%, #5a2e10 100%);
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  .hair-brown::before {
+    content: '';
+    position: absolute;
+    top: 5px; left: -8px;
+    width: 30px; height: 40px;
+    background: #7a4025;
+    border-radius: 50% 20% 20% 50%;
+    transform: rotate(-10deg);
+  }
+  .hair-brown::after {
+    content: '';
+    position: absolute;
+    top: 5px; right: -8px;
+    width: 30px; height: 40px;
+    background: #7a4025;
+    border-radius: 20% 50% 50% 20%;
+    transform: rotate(10deg);
+  }
+
+  .hair-gray {
+    width: 105px; height: 50px;
+    background: radial-gradient(ellipse at 50% 100%,
+      #a0a0a0 0%, #c0c0c0 40%, #909090 100%);
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  .hair-gray::before {
+    content: '';
+    position: absolute;
+    top: 2px; left: 5px;
+    width: 20px; height: 20px;
+    background: #b0b0b0;
+    border-radius: 50%;
+    box-shadow: 18px -2px 0 #b8b8b8, 36px 0px 0 #a8a8a8, 8px -10px 0 #c0c0c0, 28px -8px 0 #b4b4b4;
+  }
+
+  /* ── NECKLACE ── */
+  .necklace {
+    position: absolute;
+    bottom: -18px; left: 50%;
+    transform: translateX(-50%);
+    width: 70px; height: 30px;
+  }
+  .necklace svg {
+    width: 100%; height: 100%;
+    filter: drop-shadow(0 2px 4px rgba(255,255,255,0.6));
+  }
+
+  /* ── LOGO ── */
+  .logo {
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    animation: logoFall 0.6s 0.8s ease-out forwards;
+    opacity: 0;
+    z-index: 20;
+    text-align: center;
+  }
+  @keyframes logoFall {
+    0%   { top: -60px; opacity: 0; }
+    100% { top: 12px;  opacity: 1; }
+  }
+  .logo-circle {
+    width: 50px; height: 50px;
+    background: radial-gradient(circle at 40% 35%, #e83020, #c01010);
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .logo-circle span {
+    font-size: 8px;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── TEXT ── */
+  .title {
+    position: absolute;
+    top: 72px; left: 0; right: 0;
+    text-align: center;
+    z-index: 20;
+    padding: 0 20px;
+  }
+  .word {
+    display: block;
+    font-style: italic;
+    font-weight: 900;
+    color: white;
+    text-shadow:
+      2px 2px 0 #8b4513,
+      -1px -1px 0 #8b4513,
+      3px 3px 8px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(20px);
+    letter-spacing: 3px;
+  }
+  .word:nth-child(1) { font-size: 42px; animation: wordIn 0.5s 4.2s ease-out forwards; }
+  .word:nth-child(2) { font-size: 36px; animation: wordIn 0.5s 4.6s ease-out forwards; }
+  .word:nth-child(3) { font-size: 38px; animation: wordIn 0.5s 5.0s ease-out forwards; }
+  .word:nth-child(4) { font-size: 48px; animation: wordIn 0.5s 5.4s ease-out forwards; }
+
+  @keyframes wordIn {
+    0%   { opacity: 0; transform: translateY(20px) scale(0.8); }
+    60%  { transform: translateY(-4px) scale(1.05); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── SPARKLES ── */
+  .sparkle {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    animation: sparkleAnim 0.4s ease-out forwards;
+  }
+  @keyframes sparkleAnim {
+    0%   { opacity: 1; transform: scale(0); }
+    50%  { opacity: 1; transform: scale(1.5); }
+    100% { opacity: 0; transform: scale(0) translateY(-20px); }
+  }
+
+  /* ── VIGNETTE ── */
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%,
+      transparent 60%, rgba(0,0,0,0.4) 100%);
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  /* ── FINAL GLOW ── */
+  .glow-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 60%,
+      rgba(255,220,50,0.15) 0%, transparent 70%);
+    opacity: 0;
+    animation: glowIn 1s 5.6s ease-out forwards;
+    z-index: 5;
+  }
+  @keyframes glowIn {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="scene">
+
+  <!-- Background -->
+  <div class="bg"></div>
+
+  <!-- Columns -->
+  <div class="col col-left"></div>
+  <div class="col col-right"></div>
+
+  <!-- Door -->
+  <div class="door"><div class="door-panel"></div></div>
+
+  <!-- Floor -->
+  <div class="floor"></div>
+
+  <!-- Roses (SVG) -->
+  <div class="roses">
+    <svg width="400" height="200" viewBox="0 0 400 200">
+      <!-- Left vine -->
+      <path d="M 60 200 Q 40 150 50 100 Q 55 60 45 20" stroke="#4a7a3a" stroke-width="3" fill="none"/>
+      <path d="M 50 140 Q 20 130 10 110" stroke="#4a7a3a" stroke-width="2" fill="none"/>
+      <path d="M 52 110 Q 25 95 15 75" stroke="#4a7a3a" stroke-width="2" fill="none"/>
+      <!-- Right vine -->
+      <path d="M 340 200 Q 360 150 350 100 Q 345 60 355 20" stroke="#4a7a3a" stroke-width="3" fill="none"/>
+      <path d="M 350 140 Q 380 130 390 110" stroke="#4a7a3a" stroke-width="2" fill="none"/>
+      <path d="M 348 110 Q 375 95 385 75" stroke="#4a7a3a" stroke-width="2" fill="none"/>
+      <!-- Left roses -->
+      <circle cx="12" cy="108" r="10" fill="#cc2020"/><circle cx="12" cy="108" r="6" fill="#e03030"/>
+      <circle cx="18" cy="73" r="9" fill="#dd1515"/><circle cx="18" cy="73" r="5" fill="#e83030"/>
+      <circle cx="45" cy="22" r="11" fill="#c01818"/><circle cx="45" cy="22" r="6" fill="#d82828"/>
+      <circle cx="62" cy="140" r="8" fill="#cc2020"/><circle cx="62" cy="140" r="4" fill="#e03030"/>
+      <!-- Right roses -->
+      <circle cx="388" cy="108" r="10" fill="#cc2020"/><circle cx="388" cy="108" r="6" fill="#e03030"/>
+      <circle cx="382" cy="73" r="9" fill="#dd1515"/><circle cx="382" cy="73" r="5" fill="#e83030"/>
+      <circle cx="355" cy="22" r="11" fill="#c01818"/><circle cx="355" cy="22" r="6" fill="#d82828"/>
+      <circle cx="338" cy="140" r="8" fill="#cc2020"/><circle cx="338" cy="140" r="4" fill="#e03030"/>
+      <!-- Leaves -->
+      <ellipse cx="22" cy="120" rx="12" ry="6" fill="#3a7a2a" transform="rotate(-30 22 120)"/>
+      <ellipse cx="28" cy="85" rx="11" ry="5" fill="#4a8a3a" transform="rotate(20 28 85)"/>
+      <ellipse cx="378" cy="120" rx="12" ry="6" fill="#3a7a2a" transform="rotate(30 378 120)"/>
+      <ellipse cx="372" cy="85" rx="11" ry="5" fill="#4a8a3a" transform="rotate(-20 372 85)"/>
+    </svg>
+  </div>
+
+  <!-- Glow overlay -->
+  <div class="glow-overlay"></div>
+
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-circle">
+      <span>HORTI<br>FRUTI</span>
+    </div>
+  </div>
+
+  <!-- Title text -->
+  <div class="title">
+    <span class="word">O  MELÃO</span>
+    <span class="word">QUE MUDOU</span>
+    <span class="word">MINHA</span>
+    <span class="word">VIDA</span>
+  </div>
+
+  <!-- Melon LEFT - brown hair -->
+  <div class="melon melon-left">
+    <div class="hair hair-brown"></div>
+  </div>
+
+  <!-- Melon RIGHT - gray hair -->
+  <div class="melon melon-right">
+    <div class="hair hair-gray"></div>
+  </div>
+
+  <!-- Melon FRONT - necklace -->
+  <div class="melon melon-front">
+    <div class="necklace">
+      <svg viewBox="0 0 80 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- chain left -->
+        <path d="M 2 17 Q 15 5 28 17" stroke="silver" stroke-width="1.5" fill="none"/>
+        <!-- chain right -->
+        <path d="M 52 17 Q 65 5 78 17" stroke="silver" stroke-width="1.5" fill="none"/>
+        <!-- infinity symbol -->
+        <path d="M28 17 C28 12 33 9 37 12 C41 15 43 15 47 12 C51 9 56 12 56 17 C56 22 51 25 47 22 C43 19 41 19 37 22 C33 25 28 22 28 17Z"
+              stroke="silver" stroke-width="2" fill="rgba(220,220,255,0.3)"/>
+        <!-- sparkle dots on chain -->
+        <circle cx="8" cy="13" r="1.5" fill="white" opacity="0.8"/>
+        <circle cx="16" cy="8"  r="1.5" fill="white" opacity="0.8"/>
+        <circle cx="64" cy="8"  r="1.5" fill="white" opacity="0.8"/>
+        <circle cx="72" cy="13" r="1.5" fill="white" opacity="0.8"/>
+        <circle cx="42" cy="11" r="2"   fill="white" opacity="0.9"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Vignette -->
+  <div class="vignette"></div>
+
+</div>
+
+<script>
+  // Spawn sparkles when each melon lands
+  function spawnSparkles(x, y, count = 8) {
+    const scene = document.querySelector('.scene');
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      const angle = (i / count) * Math.PI * 2;
+      const dist  = 30 + Math.random() * 30;
+      s.style.left = (x + Math.cos(angle) * dist) + 'px';
+      s.style.top  = (y + Math.sin(angle) * dist) + 'px';
+      s.style.animationDelay = (Math.random() * 0.2) + 's';
+      s.style.width = s.style.height = (4 + Math.random() * 5) + 'px';
+      s.style.background = ['#fff', '#ffe060', '#ffb0b0'][Math.floor(Math.random()*3)];
+      s.style.zIndex = 50;
+      scene.appendChild(s);
+      setTimeout(() => s.remove(), 800);
+    }
+  }
+
+  setTimeout(() => spawnSparkles(94,  290, 10), 2000);   // left melon lands
+  setTimeout(() => spawnSparkles(306, 280,  10), 3000);  // right melon lands
+  setTimeout(() => spawnSparkles(200, 310,  12), 4100);  // front melon lands
+</script>
+</body>
+</html>
